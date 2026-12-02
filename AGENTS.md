@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Store catalog is static data in src/lib/catalog.ts until a backend is requested — keeps the first build simple.
+- Generated product/hero images live in public/images — served directly, no asset pipeline needed.
