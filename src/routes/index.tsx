@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Search, ShoppingBag, MapPin, Mail, Phone, ChevronRight, Facebook, Instagram, Youtube } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Search, ShoppingBag, MapPin, Mail, Phone, ChevronRight, Facebook, Instagram, Youtube, Pause, Play } from "lucide-react";
 import { categories, products, formatPrice, type Category } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
@@ -25,7 +25,32 @@ function Logo({ big = false }: { big?: boolean }) {
   );
 }
 
-const brands = ["VENORA", "FLIGHT", "COURT", "RUSH", "SHADOW", "PRO"];
+const brands = ["FLIGHT", "SPRINT", "SHADOW", "COURT", "STRIKER", "ACE", "URBAN", "QUEEN"].map((name, i) => ({ name, image: `/images/brand${i + 1}.jpg` }));
+
+function BrandMarquee() {
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  return (
+    <div className="relative">
+      <div className="overflow-hidden">
+        <div className="marquee flex w-max gap-4" style={{ animationPlayState: playing ? "running" : "paused" }}>
+          {[...brands, ...brands].map((b, i) => (
+            <div key={i} aria-hidden={i >= brands.length} className="relative h-96 w-72 shrink-0 overflow-hidden rounded-lg">
+              <img src={b.image} alt={i < brands.length ? b.name : ""} loading="lazy" className="size-full object-cover" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent" />
+              <span className="absolute inset-x-0 bottom-6 text-center font-display text-2xl font-black italic tracking-wider text-white">{b.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <button type="button" onClick={() => setPlaying((p) => !p)} className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium">
+        {playing ? <><Pause className="size-4" /> Зогсоох</> : <><Play className="size-4" /> Гүйлгэх</>}
+      </button>
+    </div>
+  );
+}
 
 function Index() {
   const [filter, setFilter] = useState<Category | "all">("all");
@@ -95,13 +120,7 @@ function Index() {
 
       <section className="mx-auto max-w-7xl px-6 pb-20">
         <h2 className="mb-8 text-3xl font-bold">Топ брэндүүд</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
-          {brands.map((b, i) => (
-            <div key={b} className={`grid aspect-[3/4] place-items-end rounded-lg p-4 ${i % 2 ? "bg-foreground text-background" : "bg-secondary"}`}>
-              <span className="font-display text-xl font-black italic tracking-wider">{b}</span>
-            </div>
-          ))}
-        </div>
+        <BrandMarquee />
       </section>
 
       <section className="bg-foreground py-20 text-center text-background">

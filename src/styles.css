@@ -156,3 +156,6 @@
     color: var(--color-foreground);
   }
 }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 0.5rem)); } }
+.marquee { animation: marquee 40s linear infinite; }
