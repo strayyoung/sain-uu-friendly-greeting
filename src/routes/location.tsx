@@ -48,7 +48,7 @@ const branches = [
   {
     id: "saruul-center",
     name: "Саруул Центр",
-    image: "/images/brand2.jpg",
+    image: "/images/branch-saruul.jpg",
     address: "Саруул центрийн 2 давхарт, 11 тоот",
     phone: "9526 6213",
     hours: "Даваа–Баасан 09:00–18:00, Бямба–Ням 10:00–17:00",
@@ -58,7 +58,7 @@ const branches = [
   {
     id: "mbank-arena",
     name: "M Bank Arena",
-    image: "/images/brand4.jpg",
+    image: "/images/branch-arena.jpg",
     address: "3, 4-р хорооллын нэгдсэн төвийн 1 давхарт, 108 тоот",
     phone: "9526 6213",
     hours: "Даваа–Баасан 09:00–18:00, Бямба–Ням 10:00–17:00",
