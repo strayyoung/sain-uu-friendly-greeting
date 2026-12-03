@@ -172,8 +172,12 @@ function Footer() {
         </ul>
         <div className="space-y-4 font-bold">
           <Link to="/location" className="flex items-center gap-3"><MapPin className="size-5" /> Time Center · Саруул Центр · M Bank Arena</Link>
-          <p className="flex items-center gap-3"><Mail className="size-5" /> info@venora.mn</p>
-          <p className="flex items-center gap-3"><Phone className="size-5" /> 0000 0000</p>
+          <a href="mailto:ganzorigbaaska348@gmail.com" className="flex items-center gap-3 hover:underline break-all">
+            <Mail className="size-5 shrink-0" /> ganzorigbaaska348@gmail.com
+          </a>
+          <a href="tel:95266213" className="flex items-center gap-3 hover:underline">
+            <Phone className="size-5 shrink-0" /> 9526 6213
+          </a>
           <div className="flex gap-3 pt-2">
             {[Facebook, Instagram, Youtube].map((Icon, index) => (
               <span key={index} className="grid size-11 place-items-center rounded-full border border-background/60">

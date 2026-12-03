@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ChevronRight, Pause, Play } from "lucide-react";
 import { apparelTypes, categories, products } from "@/lib/catalog";
@@ -80,7 +80,7 @@ function Index() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#products" className="rounded-md bg-background px-8 py-4 font-bold text-foreground">Дэлгүүр хэсэх</a>
-            <a href="#contact" className="rounded-md border border-background px-8 py-4 font-bold">Манай хаяг</a>
+            <Link to="/location" className="rounded-md border border-background px-8 py-4 font-bold transition-colors hover:bg-background/10">Манай хаяг</Link>
           </div>
         </div>
       </section>

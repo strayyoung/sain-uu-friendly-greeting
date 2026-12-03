@@ -10,4 +10,5 @@
 - [x] Add focused tests for delivery fees and new routes.
 - [x] Verify the full shopping flow in the browser.
 - [x] Commit the completed changes.
-- [ ] Replace temporary phone, email, and opening hours with real details (waiting for the user's information).
+- [x] Replace temporary phone, email, and opening hours with real details (95266213, ganzorigbaaska348@gmail.com, working hours).
+- [x] Add sports accessories (gear) catalog items and interactive map with copy-address buttons.
